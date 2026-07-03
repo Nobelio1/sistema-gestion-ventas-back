@@ -13,8 +13,9 @@ export class CreateDetallePedidoDto {
 }
 
 export class CreatePedidoDto {
+  @IsOptional()
   @IsInt()
-  idCliente: number;
+  idCliente?: number;
 
   @IsOptional()
   @IsInt()

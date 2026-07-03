@@ -1,7 +1,10 @@
 import { Controller, Post, Body, Get, Param, ParseIntPipe } from '@nestjs/common';
 import { ComprasService } from '../../../application/compras/compras.service';
 import { CreateCompraDto } from '../dtos/create-compra.dto';
+import { Roles } from '../../auth/decorators/roles.decorator';
+import { RolUsuario } from '../../../domain/usuario/rol-usuario.enum';
 
+@Roles(RolUsuario.ADMIN)
 @Controller('compras')
 export class ComprasController {
   constructor(private readonly comprasService: ComprasService) {}

@@ -57,15 +57,15 @@ export class ReportesService {
 
   async obtenerHistorialVentas() {
     return await this.entityManager.query(`
-      SELECT
-        p.IdPedido,
-        p.FechaPedido,
-        p.MontoTotal,
-        p.CanalVenta,
-        p.MetodoPago,
-        p.EstadoPedido,
-        p.EstadoPago,
-        u.NombreUsuario as Cliente
+      SELECT TOP 10
+        p.IdPedido as idPedido,
+        p.FechaPedido as fechaPedido,
+        p.MontoTotal as montoTotal,
+        p.CanalVenta as canalVenta,
+        p.MetodoPago as metodoPago,
+        p.EstadoPedido as estadoPedido,
+        p.EstadoPago as estadoPago,
+        u.NombreUsuario as cliente
       FROM Pedidos p
       LEFT JOIN Usuarios u ON p.IdCliente = u.IdUsuario
       ORDER BY p.FechaPedido DESC

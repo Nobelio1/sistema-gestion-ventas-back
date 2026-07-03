@@ -1,4 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { RolUsuario } from './rol-usuario.enum';
 
 @Entity('Usuarios')
 export class Usuario {
@@ -15,7 +16,7 @@ export class Usuario {
   correo: string;
 
   @Column({ name: 'Rol', length: 20 })
-  rol: string;
+  rol: RolUsuario;
 
   @Column({ name: 'TipoDocumento', length: 20, nullable: true })
   tipoDocumento: string;

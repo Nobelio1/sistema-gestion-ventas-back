@@ -1,4 +1,4 @@
-import { IsString, IsEmail, IsNotEmpty, IsIn, IsOptional } from 'class-validator';
+import { IsString, IsEmail, IsNotEmpty, IsOptional } from 'class-validator';
 
 export class RegisterDto {
   @IsString()
@@ -11,10 +11,6 @@ export class RegisterDto {
 
   @IsEmail()
   correo: string;
-
-  @IsString()
-  @IsIn(['ADMIN', 'CAJERO', 'CLIENTE'])
-  rol: string;
 
   @IsOptional()
   @IsString()

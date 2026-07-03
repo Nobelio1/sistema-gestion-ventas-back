@@ -1,8 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { APP_GUARD } from '@nestjs/core';
 
 import { AuthModule } from './application/auth/auth.module';
+import { JwtAuthGuard } from './infrastructure/auth/guards/jwt-auth.guard';
+import { RolesGuard } from './infrastructure/auth/guards/roles.guard';
 import { InventarioModule } from './application/inventario/inventario.module';
 import { VentasModule } from './application/ventas/ventas.module';
 import { ProveedoresModule } from './application/proveedores/proveedores.module';
@@ -73,6 +76,9 @@ import { Compra } from './domain/compra/compra.entity';
     ReportesModule,
   ],
   controllers: [],
-  providers: [],
+  providers: [
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
+  ],
 })
 export class AppModule {}

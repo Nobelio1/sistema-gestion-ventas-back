@@ -1,9 +1,11 @@
-import { Injectable, Inject, NotFoundException } from '@nestjs/common';
+import { Injectable, Inject, NotFoundException, BadRequestException } from '@nestjs/common';
 import { PEDIDO_REPOSITORY } from '../../domain/pedido/pedido.repository.interface';
 import type { PedidoRepositoryInterface } from '../../domain/pedido/pedido.repository.interface';
 import { CreatePedidoDto } from '../../infrastructure/ventas/dtos/create-pedido.dto';
 import { Pedido } from '../../domain/pedido/pedido.entity';
 import { DetallePedido } from '../../domain/detalle-pedido/detalle-pedido.entity';
+import { Usuario } from '../../domain/usuario/usuario.entity';
+import { RolUsuario } from '../../domain/usuario/rol-usuario.enum';
 
 @Injectable()
 export class VentasService {
@@ -12,9 +14,16 @@ export class VentasService {
     private readonly pedidoRepository: PedidoRepositoryInterface,
   ) {}
 
-  async registrarVenta(dto: CreatePedidoDto): Promise<Pedido> {
+  async registrarVenta(dto: CreatePedidoDto, usuarioActual: Usuario): Promise<Pedido> {
+    const idClienteFinal =
+      usuarioActual.rol === RolUsuario.CLIENTE ? usuarioActual.idUsuario : dto.idCliente;
+
+    if (!idClienteFinal) {
+      throw new BadRequestException('idCliente es requerido');
+    }
+
     const nuevoPedido = new Pedido();
-    nuevoPedido.idCliente = dto.idCliente;
+    nuevoPedido.idCliente = idClienteFinal;
     if (dto.idVendedor) nuevoPedido.idVendedor = dto.idVendedor;
     nuevoPedido.canalVenta = dto.canalVenta;
     nuevoPedido.metodoPago = dto.metodoPago ?? null;
@@ -42,6 +51,10 @@ export class VentasService {
 
   async listarVentas(): Promise<Pedido[]> {
     return await this.pedidoRepository.obtenerTodosLosPedidos();
+  }
+
+  async listarMisPedidos(idCliente: number): Promise<Pedido[]> {
+    return await this.pedidoRepository.obtenerPedidosPorCliente(idCliente);
   }
 
   async actualizarEstadoPedido(id: number, estadoPedido: string, estadoPago?: string): Promise<Pedido> {

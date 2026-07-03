@@ -9,7 +9,7 @@ CREATE TABLE Usuarios (
                           Rol VARCHAR(20) NOT NULL CHECK (Rol IN ('ADMIN', 'CAJERO', 'CLIENTE')),
 
                           TipoDocumento VARCHAR(20),
-                          NumeroDocumento VARCHAR(20) UNIQUE,
+                          NumeroDocumento VARCHAR(20),
                           Nombres VARCHAR(100),
                           Apellidos VARCHAR(100),
                           Telefono VARCHAR(20),
@@ -19,6 +19,12 @@ CREATE TABLE Usuarios (
                           Activo BIT DEFAULT 1,
                           FechaCreacion DATETIME2 DEFAULT SYSUTCDATETIME()
 );
+
+-- Indice unico filtrado: NumeroDocumento es opcional (muchos usuarios se crean sin
+-- documento), y un UNIQUE normal en SQL Server trata multiples NULL como duplicados.
+CREATE UNIQUE INDEX UQ_Usuarios_NumeroDocumento
+    ON Usuarios(NumeroDocumento)
+    WHERE NumeroDocumento IS NOT NULL;
 
 -- =====================================================================
 -- 2. CATALOGO E INVENTARIO

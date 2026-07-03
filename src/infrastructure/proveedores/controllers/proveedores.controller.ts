@@ -2,7 +2,10 @@ import { Controller, Post, Body, Get, Param, ParseIntPipe, Put } from '@nestjs/c
 import { ProveedoresService } from '../../../application/proveedores/proveedores.service';
 import { CreateProveedorDto } from '../dtos/create-proveedor.dto';
 import { UpdateProveedorDto } from '../dtos/update-proveedor.dto';
+import { Roles } from '../../auth/decorators/roles.decorator';
+import { RolUsuario } from '../../../domain/usuario/rol-usuario.enum';
 
+@Roles(RolUsuario.ADMIN)
 @Controller('proveedores')
 export class ProveedoresController {
   constructor(private readonly proveedoresService: ProveedoresService) {}

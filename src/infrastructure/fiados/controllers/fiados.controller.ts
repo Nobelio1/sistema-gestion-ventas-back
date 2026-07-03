@@ -2,7 +2,10 @@ import { Controller, Post, Body, Get, Param, ParseIntPipe } from '@nestjs/common
 import { FiadosService } from '../../../application/fiados/fiados.service';
 import { CreateCuentaDto } from '../dtos/create-cuenta.dto';
 import { CreateAbonoDto } from '../dtos/create-abono.dto';
+import { Roles } from '../../auth/decorators/roles.decorator';
+import { RolUsuario } from '../../../domain/usuario/rol-usuario.enum';
 
+@Roles(RolUsuario.ADMIN, RolUsuario.CAJERO)
 @Controller('fiados')
 export class FiadosController {
   constructor(private readonly fiadosService: FiadosService) {}

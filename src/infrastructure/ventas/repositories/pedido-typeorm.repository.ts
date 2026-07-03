@@ -24,6 +24,14 @@ export class PedidoTypeOrmRepository implements PedidoRepositoryInterface {
     return await this.repository.find({ relations: ['detalles'], order: { fechaPedido: 'DESC' } });
   }
 
+  async obtenerPedidosPorCliente(idCliente: number): Promise<Pedido[]> {
+    return await this.repository.find({
+      where: { idCliente },
+      relations: ['detalles'],
+      order: { fechaPedido: 'DESC' },
+    });
+  }
+
   async actualizarEstado(id: number, estadoPedido: string, estadoPago?: string): Promise<Pedido | null> {
     const pedido = await this.obtenerPedidoPorId(id);
     if (!pedido) return null;

@@ -2,7 +2,10 @@ import { Controller, Post, Body, Get, Param, ParseIntPipe, Query } from '@nestjs
 import { CajaService } from '../../../application/caja/caja.service';
 import { AbrirSesionDto } from '../dtos/abrir-sesion.dto';
 import { CerrarSesionDto } from '../dtos/cerrar-sesion.dto';
+import { Roles } from '../../auth/decorators/roles.decorator';
+import { RolUsuario } from '../../../domain/usuario/rol-usuario.enum';
 
+@Roles(RolUsuario.ADMIN, RolUsuario.CAJERO)
 @Controller('caja')
 export class CajaController {
   constructor(private readonly cajaService: CajaService) {}
